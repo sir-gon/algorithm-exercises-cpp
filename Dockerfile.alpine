@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS init
+FROM alpine:3.25 AS init
 
 ENV WORKDIR=/workspace
 WORKDIR ${WORKDIR}
@@ -128,7 +128,7 @@ COPY --from=builder ${WORKDIR} ${WORKDIR}
 
 CMD ["make", "test-no-deps"]
 
-FROM alpine:3.24 AS production
+FROM alpine:3.25 AS production
 
 ENV LOG_LEVEL=INFO
 ENV BRUTEFORCE=false
