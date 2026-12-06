@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS init
+FROM alpine:3.25 AS init
 
 ENV WORKDIR=/workspace
 WORKDIR ${WORKDIR}
@@ -17,7 +17,7 @@ SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 RUN apk --update add --no-cache \
   "ca-certificates=20261020-r0" \
   "tzdata=2026f-r0" \
-  "gcompat=1.1.0-r4" \
+  "gcompat=1.1.0-r5" \
   && update-ca-certificates \
   && apk --update add --no-cache \
   ## add ephemeral packages
@@ -37,7 +37,7 @@ ENV GENERATE_ASM=${GENERATE_ASM}
 # build tools
 RUN apk --update add --no-cache \
   "build-base=0.5-r4" \
-  "pkgconf=2.5.1-r0" \
+  "pkgconf=3.0.11-r0" \
   ## test tools
   && gcc --version \
   && g++ --version \
@@ -52,9 +52,9 @@ ENV VCPKG_ROOT=/opt/vcpkg
 # vcpkg Package Manager
 RUN apk --update add --no-cache \
   "curl=8.23.0-r0" \
-  "git=2.54.1-r0" \
+  "git=2.56.1-r0" \
   "patchelf=0.18.0-r3" \
-  "samurai=1.2-r8" \
+  "samurai=1.3-r0" \
   "unzip=6.0-r16" \
   "zip=3.0-r13" \
   && mkdir /opt/vcpkg \
@@ -92,8 +92,8 @@ FROM init AS lint
 
 # # Instala sólo lo mínimo necesario para linting (cmake, clang-format, cppcheck)
 RUN apk --update add --no-cache \
-  "clang-extra-tools=22.1.3-r2" \
-  "cppcheck=2.21.0-r0"
+  "clang-extra-tools=23.1.6-r0" \
+  "cppcheck=2.22.0-r0"
 
 LABEL lint-phase=enabled
 LABEL clang-format=enabled
@@ -116,19 +116,19 @@ FROM init AS testing
 
 RUN apk --update add --no-cache \
   # libasan required (AdressSanitizer)
-  "gcc=15.2.0-r5" \
+  "gcc=15.2.0-r9" \
   # coverage
   "gcovr=8.6-r1" \
   # runtime required libraries
-  "libgcc=15.2.0-r5" \
-  "libstdc++=15.2.0-r5"
+  "libgcc=15.2.0-r9" \
+  "libstdc++=15.2.0-r9"
 
 # COPY --from=builder ${WORKDIR}/build ${WORKDIR}/build
 COPY --from=builder ${WORKDIR} ${WORKDIR}
 
 CMD ["make", "test-no-deps"]
 
-FROM alpine:3.24 AS production
+FROM alpine:3.25 AS production
 
 ENV LOG_LEVEL=INFO
 ENV BRUTEFORCE=false
