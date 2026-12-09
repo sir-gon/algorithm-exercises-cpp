@@ -1,4 +1,4 @@
-#include <exercises/hackerrank/interview_preparation_kit/dictionaries_and_hashmaps/count_triplets_1_optimized.hpp>
+#include <exercises/hackerrank/interview_preparation_kit/dictionaries_and_hashmaps/count_triplets_1_progressive.hpp>
 #include <iostream>
 #include <unordered_map>
 

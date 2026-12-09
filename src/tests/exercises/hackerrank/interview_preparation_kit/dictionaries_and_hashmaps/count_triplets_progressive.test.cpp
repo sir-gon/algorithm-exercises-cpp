@@ -3,7 +3,7 @@
 #include <nlohmann/json.hpp>
 
 // local libs
-#include <exercises/hackerrank/interview_preparation_kit/dictionaries_and_hashmaps/count_triplets_1_optimized.hpp>
+#include <exercises/hackerrank/interview_preparation_kit/dictionaries_and_hashmaps/count_triplets_1_progressive.hpp>
 
 // std libs
 #include <algorithm>
@@ -13,7 +13,7 @@
 
 using json = nlohmann::json;
 
-TEST_CASE("countTriplets (Optimized) JSON Test Cases",
+TEST_CASE("countTriplets (Progressive) JSON Test Cases",
           "[hackerrank] [jsontestcase] [dictionaries_and_hashmaps]") {
   SECTION("countTriplets: Normal workflow") {
     std::filesystem::path path = std::filesystem::path(__FILE__).parent_path() /
