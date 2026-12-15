@@ -22,7 +22,7 @@ RUN apt-get update \
   "ca-certificates=20261130ubuntu0.26.04.1" \
   ## add ephemeral packages
   "curl=8.18.0-1ubuntu2.8" \
-  "gpg=2.4.8-4ubuntu3.1" \
+  "gpg=2.4.8-4ubuntu3.2" \
   # CMAKE from Kitware repository
   && curl --proto "=https" -fsSL https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
   | gpg --dearmor -o /usr/share/keyrings/kitware-archive-keyring.gpg \
@@ -67,11 +67,11 @@ ENV VCPKG_ROOT=/opt/vcpkg
 RUN apt-get -y update \
   && apt-get -y install --no-install-recommends --no-install-suggests \
   "curl=8.18.0-1ubuntu2.8" \
-  "git=1:2.53.0-1ubuntu1" \
+  "git=1:2.53.0-1ubuntu1.2" \
   "ninja-build=1.13.2-1" \
   "patchelf=0.18.0-1.4build1" \
   "unzip=6.0-29ubuntu1" \
-  "zip=3.0-15ubuntu3" \
+  "zip=3.0-15ubuntu3.1" \
   && rm -rf /var/lib/apt/lists/* \
   && mkdir /opt/vcpkg \
   && git clone --branch "${VCPKG_VERSION}" https://github.com/microsoft/vcpkg "${VCPKG_ROOT}" \
@@ -134,7 +134,7 @@ FROM init AS testing
 
 RUN apt-get -y update && \
   apt-get -y install --no-install-recommends --no-install-suggests \
-  "libasan8=16-20260322-1ubuntu1" \
+  "libasan8=16-20260322-1ubuntu1.1" \
   "python3-minimal=3.14.3-0ubuntu2" \
   "python3-pip=25.1.1+dfsg-1ubuntu2" \
   && rm -rf /var/lib/apt/lists/* \
