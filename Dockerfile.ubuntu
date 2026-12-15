@@ -23,6 +23,7 @@ RUN apt-get update \
   ## add ephemeral packages
   "curl=8.18.0-1ubuntu2.8" \
   "gpg=2.4.8-4ubuntu3.1" \
+  "gpgconf=2.4.8-4ubuntu3.1" \
   # CMAKE from Kitware repository
   && curl --proto "=https" -fsSL https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
   | gpg --dearmor -o /usr/share/keyrings/kitware-archive-keyring.gpg \
