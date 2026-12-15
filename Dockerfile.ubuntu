@@ -35,7 +35,7 @@ RUN apt-get update \
   "cmake=4.4.3-0kitware1ubuntu26.04.1" \
   "cmake-data=4.4.3-0kitware1ubuntu26.04.1" \
   ## remove ephemeral packages
-  && apt-get -y autoremove curl gpg \
+  && apt-get -y autoremove curl gpg gpgconf \
   ## clean up
   && rm -rf /var/lib/apt/lists/*
 
