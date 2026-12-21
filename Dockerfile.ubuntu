@@ -21,7 +21,7 @@ RUN apt-get update \
   ## common permanent packages
   "ca-certificates=20261130ubuntu0.26.04.1" \
   ## add ephemeral packages
-  "curl=8.18.0-1ubuntu2.8" \
+  "curl=8.18.0-1ubuntu2.9" \
   "gpg=2.4.8-4ubuntu3.2" \
   # CMAKE from Kitware repository
   && curl --proto "=https" -fsSL https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
@@ -66,7 +66,7 @@ ENV VCPKG_ROOT=/opt/vcpkg
 # vcpkg Package Manager
 RUN apt-get -y update \
   && apt-get -y install --no-install-recommends --no-install-suggests \
-  "curl=8.18.0-1ubuntu2.8" \
+  "curl=8.18.0-1ubuntu2.9" \
   "git=1:2.53.0-1ubuntu1.2" \
   "ninja-build=1.13.2-1" \
   "patchelf=0.18.0-1.4build1" \
